@@ -1,7 +1,47 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Play, Plus, ThumbsUp, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Movie } from '@/data/movies';
+import { todoService, Todo } from '@/services/todoService';
+import { useToast } from '@/hooks/use-toast';
+
+export function TodoList() {
+  const [todos, setTodos] = useState<Todo[]>([]);
+  const [loading, setLoading] = useState(true);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    loadTodos();
+  }, []);
+
+  const loadTodos = async () => {
+    try {
+      const data = await todoService.getTodos();
+      setTodos(data);
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to load todos",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading) return <div>Loading...</div>;
+
+  return (
+    <div>
+      {todos.map(todo => (
+        <div key={todo.id}>
+          <h3>{todo.title}</h3>
+          <p>Status: {todo.completed ? 'Completed' : 'Pending'}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 interface MovieRowProps {
   title: string;

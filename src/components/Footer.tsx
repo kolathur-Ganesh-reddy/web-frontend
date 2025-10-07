@@ -1,3 +1,45 @@
+import { useState, useEffect } from 'react';
+import { todoService, Todo } from '@/services/todoService';
+import { useToast } from '@/hooks/use-toast';
+
+export function TodoList() {
+  const [todos, setTodos] = useState<Todo[]>([]);
+  const [loading, setLoading] = useState(true);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    loadTodos();
+  }, []);
+
+  const loadTodos = async () => {
+    try {
+      const data = await todoService.getTodos();
+      setTodos(data);
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to load todos",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading) return <div>Loading...</div>;
+
+  return (
+    <div>
+      {todos.map(todo => (
+        <div key={todo.id}>
+          <h3>{todo.title}</h3>
+          <p>Status: {todo.completed ? 'Completed' : 'Pending'}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function Footer() {
   return (
     <footer className="bg-gray-900 text-gray-400 py-12 px-4 md:px-16 mt-16">

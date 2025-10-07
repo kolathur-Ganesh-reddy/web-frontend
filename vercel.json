@@ -3,7 +3,29 @@
     {
       "src": "package.json",
       "use": "@vercel/static-build",
-      "config": { "installCommand": "pnpm install --no-frozen-lockfile" }
+      "config": { 
+        "installCommand": "pnpm install --no-frozen-lockfile",
+        "buildCommand": "npm run build"
+      }
     }
+  ],
+  "routes": [
+    {
+      "src": "/static/(.*)",
+      "headers": {
+        "cache-control": "s-maxage=31536000,immutable"
+      }
+    },
+    {
+      "src": "/(.*\\.(ico|png|jpg|jpeg|svg|css|js|json))",
+      "dest": "/static/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

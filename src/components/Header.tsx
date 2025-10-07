@@ -2,32 +2,24 @@ import { useState } from 'react';
 import { Search, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from '@/components/ui/tabs';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Link } from 'react-router-dom';
 
 interface HeaderProps {
   onSearch: (query: string) => void;
   onMenuClick: () => void;
 }
 
+// Set your deployed backend URL here
+const BACKEND_URL = "https://your-backend.vercel.app";
+
 export default function Header({ onSearch, onMenuClick }: HeaderProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
 
-
-   const [registerData, setRegisterData] = useState({
+  const [registerData, setRegisterData] = useState({
     fullName: "",
     email: "",
     password: "",
@@ -38,22 +30,20 @@ export default function Header({ onSearch, onMenuClick }: HeaderProps) {
     password: "",
   });
 
-
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     onSearch(searchQuery);
     setIsSearchOpen(false);
   };
 
-
-   const handleRegister = async () => {
+  const handleRegister = async () => {
     if (registerData.password !== registerData.confirmPassword) {
       alert("Passwords do not match!");
       return;
     }
 
     try {
-      const res = await fetch("http://localhost:5000/api/auth/register", {
+      const res = await fetch(`${BACKEND_URL}/api/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(registerData),
@@ -69,7 +59,7 @@ export default function Header({ onSearch, onMenuClick }: HeaderProps) {
 
   const handleLogin = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/auth/login", {
+      const res = await fetch(`${BACKEND_URL}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(loginData),
@@ -82,18 +72,9 @@ export default function Header({ onSearch, onMenuClick }: HeaderProps) {
       alert("Login failed!");
     }
   };
- 
 
   return (
-    <header
-      className="
-      fixed top-0 left-0 right-0 z-50
-      bg-transparent
-      border-b border-gray-800
-      shadow-[0_4px_12px_rgba(0,0,0,0.6)]
-      transform-gpu
-    "
-    >
+    <header className="fixed top-0 left-0 right-0 z-50 bg-transparent border-b border-gray-800 shadow-[0_4px_12px_rgba(0,0,0,0.6)] transform-gpu">
       <div className="flex items-center justify-between px-4 py-3 md:px-8">
         {/* Left Section: Logo + Menu */}
         <div className="flex items-center space-x-6">
@@ -101,43 +82,32 @@ export default function Header({ onSearch, onMenuClick }: HeaderProps) {
             variant="ghost"
             size="icon"
             onClick={onMenuClick}
-            className="md:hidden text-white hover:bg-red-700/40 
-            rounded-xl shadow-[inset_0_2px_6px_rgba(255,255,255,0.1)]
-            transition-all duration-300 hover:scale-110"
+            className="md:hidden text-white hover:bg-red-700/40 rounded-xl shadow-[inset_0_2px_6px_rgba(255,255,255,0.1)] transition-all duration-300 hover:scale-110"
           >
             <Menu size={24} />
           </Button>
 
           <div className="flex items-center space-x-10">
-            <h1
-              className="text-3xl md:text-4xl font-extrabold 
-              bg-gradient-to-r from-red-500 to-red-700 
-              bg-clip-text text-transparent 
-              drop-shadow-[2px_2px_6px_rgba(0,0,0,0.9)]
-              tracking-wider
-              transform transition-transform duration-300 hover:scale-110
-            "
-            >
+            <Link to="/" className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent drop-shadow-[2px_2px_6px_rgba(0,0,0,0.9)] tracking-wider transform transition-transform duration-300 hover:scale-110">
               J Movie
-            </h1>
+            </Link>
 
             <nav className="hidden md:flex space-x-8">
-              {['Home', 'Movies', 'TV Shows', 'My List'].map((item, i) => (
-                <a
+              {[
+                { name: 'Home', path: '/' },
+                { name: 'Movies', path: '/movies' },
+                { name: 'TV Shows', path: '/tv-shows' },
+                { name: 'My List', path: '/my-list' }
+              ].map((item, i) => (
+                <Link
                   key={i}
-                  href={
-                    item === 'Home'
-                      ? '/'
-                      : `/${item.toLowerCase().replace(' ', '-')}`
-                  }
-                  className="relative text-white text-lg font-medium
-                    hover:text-red-400 transition-colors
-                    after:content-[''] after:absolute after:w-0 after:h-[2px] 
-                    after:bg-red-500 after:left-0 after:-bottom-1
+                  to={item.path}
+                  className="relative text-white text-lg font-medium hover:text-red-400 transition-colors
+                    after:content-[''] after:absolute after:w-0 after:h-[2px] after:bg-red-500 after:left-0 after:-bottom-1
                     hover:after:w-full after:transition-all after:duration-300"
                 >
-                  {item}
-                </a>
+                  {item.name}
+                </Link>
               ))}
             </nav>
           </div>
@@ -152,12 +122,7 @@ export default function Header({ onSearch, onMenuClick }: HeaderProps) {
                 placeholder="Search movies..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-52 md:w-64 
-                  bg-gray-900 border border-gray-700 text-white placeholder-gray-400
-                  rounded-xl shadow-inner shadow-black/70
-                  focus:ring-2 focus:ring-red-600
-                  transition-all duration-300
-                "
+                className="w-52 md:w-64 bg-gray-900 border border-gray-700 text-white placeholder-gray-400 rounded-xl shadow-inner shadow-black/70 focus:ring-2 focus:ring-red-600 transition-all duration-300"
                 autoFocus
               />
               <Button
@@ -184,16 +149,8 @@ export default function Header({ onSearch, onMenuClick }: HeaderProps) {
           {/* Avatar with Login/Registration */}
           <Dialog open={isAuthOpen} onOpenChange={setIsAuthOpen}>
             <DialogTrigger asChild>
-              <div
-                className="w-10 h-10 bg-gradient-to-br from-red-600 to-red-800 
-                  rounded-full flex items-center justify-center cursor-pointer
-                  shadow-[inset_2px_2px_6px_rgba(255,255,255,0.2),0_4px_10px_rgba(0,0,0,0.6)]
-                  transform hover:scale-110 transition-transform duration-300
-                "
-              >
-                <span className="text-white text-base font-bold drop-shadow-md">
-                  J
-                </span>
+              <div className="w-10 h-10 bg-gradient-to-br from-red-600 to-red-800 rounded-full flex items-center justify-center cursor-pointer shadow-[inset_2px_2px_6px_rgba(255,255,255,0.2),0_4px_10px_rgba(0,0,0,0.6)] transform hover:scale-110 transition-transform duration-300">
+                <span className="text-white text-base font-bold drop-shadow-md">J</span>
               </div>
             </DialogTrigger>
 
@@ -216,21 +173,17 @@ export default function Header({ onSearch, onMenuClick }: HeaderProps) {
                     type="email"
                     placeholder="Email"
                     value={loginData.email}
-                    onChange={(e) =>
-                      setLoginData({ ...loginData, email: e.target.value })
-                    }
+                    onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
                     className="bg-gray-800 border-gray-700 text-white"
                   />
                   <Input
                     type="password"
                     placeholder="Password"
-                     value={loginData.password}
-                    onChange={(e) =>
-                      setLoginData({ ...loginData, password: e.target.value })
-                    }
+                    value={loginData.password}
+                    onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
                     className="bg-gray-800 border-gray-700 text-white"
                   />
-                  <Button  onClick={handleLogin} className="w-full bg-red-600 hover:bg-red-700 rounded-xl">
+                  <Button onClick={handleLogin} className="w-full bg-red-600 hover:bg-red-700 rounded-xl">
                     Login
                   </Button>
                 </TabsContent>
@@ -240,42 +193,29 @@ export default function Header({ onSearch, onMenuClick }: HeaderProps) {
                   <Input
                     type="text"
                     placeholder="Full Name"
-                     value={registerData.fullName}
-                    onChange={(e) =>
-                      setRegisterData({
-                        ...registerData,
-                        fullName: e.target.value,
-                      })
-                    }
+                    value={registerData.fullName}
+                    onChange={(e) => setRegisterData({ ...registerData, fullName: e.target.value })}
                     className="bg-gray-800 border-gray-700 text-white"
                   />
                   <Input
                     type="email"
                     placeholder="Email"
+                    value={registerData.email}
+                    onChange={(e) => setRegisterData({ ...registerData, email: e.target.value })}
                     className="bg-gray-800 border-gray-700 text-white"
                   />
                   <Input
                     type="password"
                     placeholder="Password"
-                     value={registerData.email}
-                    onChange={(e) =>
-                      setRegisterData({
-                        ...registerData,
-                        email: e.target.value,
-                      })
-                    }
+                    value={registerData.password}
+                    onChange={(e) => setRegisterData({ ...registerData, password: e.target.value })}
                     className="bg-gray-800 border-gray-700 text-white"
                   />
-                   <Input
+                  <Input
                     type="password"
                     placeholder="Confirm Password"
                     value={registerData.confirmPassword}
-                    onChange={(e) =>
-                      setRegisterData({
-                        ...registerData,
-                        confirmPassword: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setRegisterData({ ...registerData, confirmPassword: e.target.value })}
                     className="bg-gray-800 border-gray-700 text-white"
                   />
                   <Button onClick={handleRegister} className="w-full bg-red-600 hover:bg-red-700 rounded-xl">
