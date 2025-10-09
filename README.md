@@ -4,10 +4,10 @@ A full-stack movie streaming web application built with React, Node.js, Express,
 ![Image](https://github.com/user-attachments/assets/d5ffd2a9-f9a7-4d44-bb81-999f0ef22aca)
 ![Image](https://github.com/user-attachments/assets/5a99e0d3-946d-4a83-be2d-fcda3d2ac718)
 
-#🔗 Live Demo
+# 🔗 Live Demo
 https://web-frontend-54wuupvvq-ganesh-reddys-projects-4c8e38cf.vercel.app/
 
-#🚀 Features
+# 🚀 Features
 
 🎥 Browse Movies & TV Shows – Explore a wide collection of movies and shows.
 
@@ -21,7 +21,7 @@ https://web-frontend-54wuupvvq-ganesh-reddys-projects-4c8e38cf.vercel.app/
 
 📱 Responsive Design – Optimized for desktop & mobile.
 
-#🛠️ Tech Stack
+# 🛠️ Tech Stack
 
 Frontend
 
@@ -49,12 +49,12 @@ Deployment
 
 All shadcn/ui components have been downloaded under `@/components/ui`.
 
-#📂 Project Structure
+# 📂 Project Structure
 workspace/
 ├── j-movie-backend/     # Express.js backend (APIs, DB, Auth, Payments)
 ├── shadcn-ui/           # React + Vite frontend (UI, Pages, Components)
 
-#🤝 Contributing
+# 🤝 Contributing
 
 Contributions are welcome! Feel free to fork this repo and submit a PR.
 
