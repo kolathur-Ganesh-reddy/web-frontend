@@ -7,7 +7,7 @@ A full-stack movie streaming web application built with React, Node.js, Express,
 ![Image](https://github.com/user-attachments/assets/5a99e0d3-946d-4a83-be2d-fcda3d2ac718)
 
 # 🔗 Live Demo
-https://web-frontend-54wuupvvq-ganesh-reddys-projects-4c8e38cf.vercel.app/
+https://web-frontend-ob41.vercel.app/
 
 # Backend Files
 https://github.com/kolathur-Ganesh-reddy/web-backend
