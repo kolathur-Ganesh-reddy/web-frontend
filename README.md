@@ -62,9 +62,7 @@ All shadcn/ui components have been downloaded under `@/components/ui`.
 
 ├── shadcn-ui/           # React + Vite frontend (UI, Pages, Components)
 
-# 🤝 Contributing
 
-Contributions are welcome! Feel free to fork this repo and submit a PR.
 
 ## Components
 
