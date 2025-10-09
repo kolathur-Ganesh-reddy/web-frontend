@@ -1,7 +1,6 @@
 # J Movie Frontend
-![Image](https://github.com/user-attachments/assets/d5ffd2a9-f9a7-4d44-bb81-999f0ef22aca)![Image]
-![Image](https://github.com/user-attachments/assets/f35ac7a9-2aab-485b-bed2-b34d12748d7a)
-![Image](https://github.com/user-attachments/assets/4578556b-3969-4086-b792-d7fde22a4cdb)
+![Image](https://github.com/user-attachments/assets/d5ffd2a9-f9a7-4d44-bb81-999f0ef22aca)
+
 
 ## technology stack
 
