@@ -1,4 +1,4 @@
-# Shadcn-UI Template Usage Instructions
+# J Movie Frontend
 
 ## technology stack
 
