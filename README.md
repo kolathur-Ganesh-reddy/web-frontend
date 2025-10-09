@@ -1,29 +1,62 @@
-# J Movie Frontend
+# J Movies Streaming Website
+
+A full-stack movie streaming web application built with React, Node.js, Express, and MongoDB. The platform allows users to explore movies & TV shows, search content, authenticate accounts, and stream videos, with a clean modern UI powered by Shadcn UI + TailwindCSS.
 ![Image](https://github.com/user-attachments/assets/d5ffd2a9-f9a7-4d44-bb81-999f0ef22aca)
 ![Image](https://github.com/user-attachments/assets/5a99e0d3-946d-4a83-be2d-fcda3d2ac718)
 
+#🔗 Live Demo
+https://web-frontend-54wuupvvq-ganesh-reddys-projects-4c8e38cf.vercel.app/
 
-## technology stack
+#🚀 Features
 
-This project is built with:
+🎥 Browse Movies & TV Shows – Explore a wide collection of movies and shows.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+🔍 Search Functionality – Find movies and TV shows instantly.
+
+👤 User Authentication – Secure login & signup with JWT.
+
+📺 Movie Streaming – Watch movies directly on the platform.
+
+📝 Lists & Favorites – Save movies and shows to personal lists.
+
+📱 Responsive Design – Optimized for desktop & mobile.
+
+#🛠️ Tech Stack
+
+Frontend
+
+⚛️ React (Vite)
+
+🎨 Tailwind CSS + Shadcn UI
+
+🔄 Axios for API calls
+
+Backend
+
+🟢 Node.js + Express
+
+🍃 MongoDB (Mongoose ORM)
+
+🔑 JWT Authentication
+
+🌐 REST API architecture
+
+Deployment
+
+🌍 Frontend: Vercel
+
+☁️ Backend: Vercel / Node Hosting
 
 All shadcn/ui components have been downloaded under `@/components/ui`.
 
-## File Structure
+#📂 Project Structure
+workspace/
+├── j-movie-backend/     # Express.js backend (APIs, DB, Auth, Payments)
+├── shadcn-ui/           # React + Vite frontend (UI, Pages, Components)
 
-- `index.html` - HTML entry point
-- `vite.config.ts` - Vite configuration file
-- `tailwind.config.js` - Tailwind CSS configuration file
-- `package.json` - NPM dependencies and scripts
-- `src/app.tsx` - Root component of the project
-- `src/main.tsx` - Project entry point
-- `src/index.css` - Existing CSS configuration
+#🤝 Contributing
+
+Contributions are welcome! Feel free to fork this repo and submit a PR.
 
 ## Components
 
