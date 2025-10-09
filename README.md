@@ -50,6 +50,7 @@ Deployment
 All shadcn/ui components have been downloaded under `@/components/ui`.
 
 # 📂 Project Structure
+
 workspace/
 ├── j-movie-backend/     # Express.js backend (APIs, DB, Auth, Payments)
 ├── shadcn-ui/           # React + Vite frontend (UI, Pages, Components)
